@@ -15,6 +15,19 @@
       #unity-canvas { width: 100% !important; height: 100% !important; touch-action: none; display: block; }
       #unity-footer { display: none !important; }
     </style>
+    <script>
+      (function () {
+        var p = Element.prototype;
+        ['requestPointerLock', 'webkitRequestPointerLock'].forEach(function (fn) {
+          var orig = p[fn];
+          if (typeof orig !== 'function') return;
+          p[fn] = function () {
+            try { var r = orig.apply(this, arguments); if (r && r.catch) r.catch(function () {}); return r; }
+            catch (e) { return undefined; }
+          };
+        });
+      })();
+    </script>
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
@@ -66,12 +79,12 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/a3080741ecee94697b936e9b13670176.loader.js";
+      var loaderUrl = buildUrl + "/752a5972f90e1c2f483f2ad8e36e3aad.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/dc2a929a196285ab7c0c89bf73170217.data",
+        dataUrl: buildUrl + "/52349b3123c6b12f086a026e03b4cac7.data",
         frameworkUrl: buildUrl + "/d25ba467e7a56ff6ad92506c6c01d2e2.framework.js",
-        codeUrl: buildUrl + "/b614b48a8d74107cba4c46d46f2a1d72.wasm",
+        codeUrl: buildUrl + "/013f220d1059805587abfe3208c0e16f.wasm",
         streamingAssetsUrl: "StreamingAssets",
 
         // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
@@ -81,7 +94,7 @@
 
         companyName: "AlasDeAngel",
         productName: "Alas de Angel Boutique Sim",
-        productVersion: "1.8.2",
+        productVersion: "1.8.3",
         showBanner: unityShowBanner,
         // errorHandler: function(err, url, line) {
         //    alert("error " + err + " occurred at line " + line);
